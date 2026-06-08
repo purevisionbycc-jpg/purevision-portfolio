@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pure Vision by Chiara Costa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --choco:#2C1810;--choco-mid:#3D2218;--choco-light:#5A3528;
+  --cream:#F7F2EC;--cream-dark:#EDE5D8;--white:#FFFFFF;
+  --line:#D9CBBF;--muted:#8A7060;--gold:#C8A96E;--gold-dark:#A0833F;
+}
+/* PAS de position:fixed, PAS de hauteur 100vh, PAS de scroll interne */
+html,body{width:100%;overflow-x:hidden}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--choco);line-height:1.6}
+
+/* HERO — hauteur auto, pas de 100vh */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.hero-left{background:var(--choco);display:flex;flex-direction:column;justify-content:flex-end;padding:4rem 3.5rem;position:relative;overflow:hidden}
+.hero-left::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(200,169,110,.07) 0%,transparent 70%);pointer-events:none}
+
+.hero-overlay{position:relative;z-index:2}
+.hero-eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero-name{font-family:"Cormorant Garamond",serif;font-size:clamp(38px,4.5vw,64px);font-weight:300;color:var(--white);line-height:1.05;margin-bottom:1.5rem}
+.hero-name em{font-style:italic;color:var(--gold)}
+.hero-tagline{font-size:14px;color:rgba(255,255,255,.5);max-width:360px;line-height:1.85;border-left:1px solid var(--gold);padding-left:1.5rem}
+.hero-right{background:var(--cream);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:3rem 4rem;gap:2rem}
+.hero-logo-display{width:170px}
+
+/* SECTIONS */
+.container{max-width:1100px;margin:0 auto;padding:0 3rem}
+.section-header{display:flex;align-items:center;gap:2rem;margin-bottom:3rem}
+.section-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.section-line{flex:1;height:1px;background:var(--line)}
+.section-title{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.5vw,46px);font-weight:300;line-height:1.1;color:var(--choco);margin-bottom:2.5rem}
+.section-title em{font-style:italic;color:var(--gold-dark)}
+
+/* À PROPOS */
+#a-propos{padding:6rem 0;background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:start}
+.about-text p{font-size:15px;line-height:1.9;color:#4A3528;margin-bottom:1.3rem}
+.about-text p.lead{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:300;font-style:italic;line-height:1.55;color:var(--choco);margin-bottom:1.75rem}
+.about-photo{width:100%;border-radius:4px;object-fit:cover;display:block}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.25rem}
+.skill-pill{font-size:11px;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);padding:.35rem .9rem;border-radius:20px;background:transparent}
+.langs-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.25rem}
+.lang-badge{font-size:12px;background:var(--cream-dark);border:1px solid var(--line);padding:.3rem .85rem;border-radius:20px;color:var(--choco)}
+
+/* CERTIFS */
+#certifications{padding:5rem 0;background:var(--cream)}
+.certifs-grid{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center}
+.certif-photo{width:100%;border-radius:4px;object-fit:cover}
+.certif-list{display:flex;flex-direction:column;gap:.8rem}
+.certif-card{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;padding:1rem 1.3rem}
+.certif-card h4{font-size:13px;font-weight:500;color:var(--choco);margin-bottom:3px}
+.certif-card span{font-size:12px;color:var(--muted)}
+
+/* PARCOURS */
+#experiences{padding:6rem 0;background:var(--white)}
+.exp-category{display:flex;align-items:center;gap:1.5rem;margin:4rem 0 2.5rem}
+.exp-category:first-of-type{margin-top:0}
+.exp-cat-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.exp-cat-line{flex:1;height:1px;background:var(--line)}
+.exp-item{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:3.5rem 0;border-bottom:1px solid var(--line)}
+.exp-item:last-of-type{border-bottom:none}
+.exp-item.reverse .exp-text{order:2}
+.exp-item.reverse .exp-visual{order:1}
+.exp-img{width:100%;border-radius:6px;object-fit:cover;display:block;aspect-ratio:4/3}
+.exp-company{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.3rem}
+.exp-period{font-size:12px;color:var(--muted);margin-bottom:.9rem;font-style:italic}
+.exp-role{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:400;color:var(--choco);margin-bottom:1.1rem;line-height:1.15}
+.exp-tasks{list-style:none;display:flex;flex-direction:column;gap:.45rem;margin-bottom:.9rem}
+.exp-tasks li{font-size:13px;color:#6A5040;padding-left:1.2rem;position:relative;line-height:1.5}
+.exp-tasks li::before{content:"—";position:absolute;left:0;color:var(--gold);font-size:11px}
+.exp-desc{font-size:13px;color:#6A5040;line-height:1.8}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.exp-tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);padding:.3rem .85rem;border-radius:20px}
+.exp-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;padding:1rem 0 2rem}
+.exp-card{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1.75rem}
+.exp-card-period{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.exp-card-company{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:.4rem}
+.exp-card-role{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:400;color:var(--choco);margin-bottom:.85rem;line-height:1.2}
+.exp-card-tasks{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.exp-card-tasks li{font-size:12px;color:#6A5040;padding-left:1rem;position:relative;line-height:1.45}
+.exp-card-tasks li::before{content:"—";position:absolute;left:0;color:var(--gold);font-size:10px}
+
+
+
+/* OUTILS */
+#outils{padding:4rem 0;background:var(--cream-dark)}
+.outils-wrap{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-top:1.75rem}
+.outil-pill{font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);padding:.4rem 1rem;border-radius:20px;background:transparent}
+
+/* CONTACT */
+#contact{padding:6rem 0;background:var(--white)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.contact-intro{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:300;line-height:1.15;color:var(--choco);margin-bottom:1.25rem}
+.contact-intro em{font-style:italic;color:var(--gold-dark)}
+.contact-sub{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:2rem}
+.cta-btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--choco);color:var(--white);text-decoration:none;padding:.85rem 2rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-radius:2px}
+.contact-details{display:flex;flex-direction:column}
+.contact-item{display:flex;align-items:center;gap:1.1rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.contact-item:first-child{border-top:1px solid var(--line)}
+.ci-icon{width:40px;height:40px;background:var(--cream);border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-icon svg{width:17px;height:17px;stroke:var(--choco);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ci-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.ci-value{font-size:13px;color:var(--choco)}
+
+/* MENTIONS LÉGALES */
+#legal{padding:4rem 0;background:var(--cream-dark)}
+.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.legal-card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:1.75rem}
+.legal-card h3{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:400;color:var(--choco);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.legal-card p,.legal-card li{font-size:12px;color:var(--muted);line-height:1.75}
+.legal-card ul{list-style:none;display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem}
+.legal-card ul li{padding-left:.9rem;position:relative}
+.legal-card ul li::before{content:"·";position:absolute;left:0;color:var(--gold)}
+
+/* FOOTER — pas de fixed */
+footer{background:var(--choco);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo img{height:40px;width:auto;filter:brightness(10) opacity(.8)}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.3)}
+.footer-links{display:flex;gap:1.75rem}
+.footer-links a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);text-decoration:none}
+
+/* REVEAL — fonctionne dans iframe */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{min-height:50vw;padding:3rem 1.5rem 2.5rem}
+  .hero-right{padding:2.5rem 1.5rem}
+  .about-grid,.certifs-grid,.contact-inner{grid-template-columns:1fr;gap:2.5rem}
+  .exp-item,.exp-item.reverse{grid-template-columns:1fr;gap:2rem}
+  .exp-item.reverse .exp-text,.exp-item.reverse .exp-visual{order:unset}
+  .exp-cards-grid,.testi-strip,.legal-grid{grid-template-columns:1fr}
+  .testi-strip-card{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+  .testi-featured{padding:3rem 1.5rem 2.5rem}
+  .container{padding:0 1.25rem}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-left">
+    
+    <div class="hero-overlay">
+      <p class="hero-eyebrow">Portfolio 2026</p>
+      <h1 class="hero-name">Pure Vision<br><em>by Chiara Costa</em></h1>
+      <p class="hero-tagline">Marketing digital &amp; création graphique — Je m&apos;adapte à ce que vous souhaitez pour donner vie à votre image de marque.</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Crect width='200' height='80' fill='%232C1810'/%3E%3Ctext x='100' y='30' font-family='Georgia,serif' font-size='18' fill='white' text-anchor='middle'%3EPURE Vision%3C/text%3E%3Ctext x='100' y='55' font-family='Georgia,serif' font-size='12' fill='%23C8A96E' text-anchor='middle'%3Eby Chiara Costa%3C/text%3E%3C/svg%3E" alt="Pure Vision by Chiara Costa" class="hero-logo-display">
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="a-propos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">01 — Profil</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="lead">Passionnée par le marketing digital et la création, je m&apos;adapte toujours aux besoins et aux envies de mes clients.</p>
+        <p>Diplômée d&apos;un bachelier en Marketing à l&apos;Hénallux, j&apos;ai occupé pendant plus d&apos;un an le poste de Responsable Marketing chez Watt-Sun, gérant seule l&apos;intégralité de la stratégie marketing et communication de la société.</p>
+        <p>Depuis 2025, je travaille également comme indépendante complémentaire : création graphique, sites internet, réseaux sociaux, identité visuelle. Chaque projet est unique, et j&apos;aime relever de nouveaux défis créatifs.</p>
+        <div class="skills-wrap">
+          <span class="skill-pill">Réseaux sociaux</span><span class="skill-pill">Google Ads</span>
+          <span class="skill-pill">Création graphique</span><span class="skill-pill">Sites internet</span>
+          <span class="skill-pill">Email marketing</span><span class="skill-pill">Identité visuelle</span>
+          <span class="skill-pill">Stratégie digitale</span><span class="skill-pill">Proactive</span>
+          <span class="skill-pill">Organisée</span><span class="skill-pill">Empathique</span>
+        </div>
+        <div class="langs-row">
+          <span class="lang-badge">Français — Langue maternelle</span>
+          <span class="lang-badge">Italien — C2</span>
+          <span class="lang-badge">Espagnol — B1</span>
+          <span class="lang-badge">Anglais — B1</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EPhoto%20Chiara%20Costa%3C/text%3E%3C/svg%3E" alt="Chiara Costa" class="about-photo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">02 — Formation &amp; certifications</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="certifs-grid">
+      <div class="reveal">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EDiplôme%20Hénallux%3C/text%3E%3C/svg%3E" alt="Diplôme" class="certif-photo">
+        <p style="font-size:12px;color:var(--muted);margin-top:.75rem;text-align:center;font-style:italic;">Bachelier en Marketing — Hénallux</p>
+      </div>
+      <div class="reveal">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3ECertifications%3C/text%3E%3C/svg%3E" alt="Certifications" style="width:100%;border-radius:6px;margin-bottom:1.5rem">
+        <div class="certif-list">
+          <div class="certif-card"><h4>Fondamentaux du Marketing Numérique</h4><span>Google Atelier Digital — 2021</span></div>
+          <div class="certif-card"><h4>Certification Marketing Digital — inbound</h4><span>HubSpot Academy</span></div>
+          <div class="certif-card"><h4>Certification Marketing de Contenu</h4><span>HubSpot Academy — valide jusqu&apos;en 2027</span></div>
+          <div class="certif-card"><h4>Certificat Emailing</h4><span>Sendinblue Academy</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="experiences">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">03 — Parcours &amp; réalisations</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="exp-category reveal">
+      <span class="exp-cat-label">Expériences professionnelles</span>
+      <div class="exp-cat-line"></div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EWatt-Sun%3C/text%3E%3C/svg%3E" alt="Watt-Sun" class="exp-img"></div>
+      <div class="exp-text">
+        <div class="exp-company">Watt-Sun — Énergie renouvelable</div>
+        <div class="exp-period">Plus d&apos;un an d&apos;expérience</div>
+        <div class="exp-role">Responsable Marketing</div>
+        <ul class="exp-tasks">
+          <li>Création et gestion des réseaux sociaux</li>
+          <li>Création et mise à jour du site internet</li>
+          <li>Supports digitaux (contenus marketing, supports commerciaux)</li>
+          <li>Mise en place et suivi de campagnes Google Ads</li>
+          <li>Création et suivi de l&apos;expérience client</li>
+          <li>Supports de formation pour les équipes commerciales</li>
+          <li>Coordination des actions de communication digitale</li>
+          <li>Sponsoring &amp; lettrage camionnette et vêtements</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reverse reveal">
+      <div class="exp-text">
+        <div class="exp-company">MC Plan — Impression digitale</div>
+        <div class="exp-period">Depuis 2025 — Indépendante</div>
+        <div class="exp-role">Gestion marketing &amp; réseaux</div>
+        <ul class="exp-tasks">
+          <li>Modification et gestion du site internet</li>
+          <li>Réseaux sociaux Facebook, Instagram, LinkedIn</li>
+          <li>Création dépliants, cartes de visite, Roll-Up</li>
+          <li>Vidéos publicitaires pour les réseaux sociaux</li>
+        </ul>
+      </div>
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EMC%20Plan%3C/text%3E%3C/svg%3E" alt="MC Plan" class="exp-img"></div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EIndépendante%3C/text%3E%3C/svg%3E" alt="Indépendante" class="exp-img"></div>
+      <div class="exp-text">
+        <div class="exp-company">Activité indépendante</div>
+        <div class="exp-period">Depuis 2025</div>
+        <div class="exp-role">Créations graphiques &amp; communication</div>
+        <p class="exp-desc">Cartes de visite, flyers, publicités, panneaux de construction… Je m&apos;adapte à chaque demande avec une approche sur-mesure.</p>
+      </div>
+    </div>
+
+    <div class="exp-cards-grid reveal">
+      <div class="exp-card">
+        <div class="exp-card-period">Janv. 2025 — Avr. 2025</div>
+        <div class="exp-card-company">Accent Namur</div>
+        <div class="exp-card-role">Consultante en recrutement</div>
+        <ul class="exp-card-tasks">
+          <li>Gestion du processus de recrutement</li>
+          <li>Conduite d&apos;entretiens et évaluation des profils</li>
+          <li>Sourcing et prospection</li>
+          <li>Suivi administratif des dossiers</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-period">Fév. 2023 — Mai 2023</div>
+        <div class="exp-card-company">Wash Wash Cousin &amp; Pharma Couz</div>
+        <div class="exp-card-role">Stagiaire en Marketing</div>
+        <ul class="exp-card-tasks">
+          <li>Contenus réseaux sociaux &amp; newsletters</li>
+          <li>Optimisation de packagings produits</li>
+          <li>Veille concurrentielle</li>
+          <li>TFE : différenciation de marque (16/20)</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-period">Fév. 2022 — Mai 2022</div>
+        <div class="exp-card-company">Salon Eco&apos;Logic — Hénallux</div>
+        <div class="exp-card-role">Coordinatrice d&apos;événement</div>
+        <ul class="exp-card-tasks">
+          <li>Gestion Facebook et visuels</li>
+          <li>Recherche de sponsors</li>
+          <li>Promotion sur Vivacité et RCF</li>
+          <li>Coordination avec la Ville de Namur</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-category reveal">
+      <span class="exp-cat-label">Projets créatifs</span>
+      <div class="exp-cat-line"></div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EAOMA%3C/text%3E%3C/svg%3E" alt="AOMA" class="exp-img"></div>
+      <div class="exp-text">
+        <div class="exp-company">AOMA Eatery &amp; Coffee</div>
+        <div class="exp-role">Site internet, menu, étiquettes &amp; packagings</div>
+        <p class="exp-desc">Né du concept Healthy Point que j&apos;avais imaginé, AOMA a vu le jour avec une identité forte. J&apos;ai créé le site internet, les étiquettes vitrine, le menu, les packagings et les supports de communication.</p>
+        <div class="exp-tags"><span class="exp-tag">Site internet</span><span class="exp-tag">Menu</span><span class="exp-tag">Packaging</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reverse reveal">
+      <div class="exp-text">
+        <div class="exp-company">Healthy Point (concept)</div>
+        <div class="exp-role">Identité visuelle complète</div>
+        <p class="exp-desc">Concept de restauration saine imaginé de A à Z : logo, identité visuelle, uniformes, réseaux sociaux et communication d&apos;ouverture. Ce concept a ensuite donné naissance à AOMA.</p>
+        <div class="exp-tags"><span class="exp-tag">Logo</span><span class="exp-tag">Identité visuelle</span><span class="exp-tag">Réseaux sociaux</span></div>
+      </div>
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EHealthy%20Point%3C/text%3E%3C/svg%3E" alt="Healthy Point" class="exp-img"></div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3ERobaux%20Boulangerie%3C/text%3E%3C/svg%3E" alt="Robaux" class="exp-img"></div>
+      <div class="exp-text">
+        <div class="exp-company">Robaux Boulangerie</div>
+        <div class="exp-role">Création du site internet</div>
+        <p class="exp-desc">Carte blanche pour créer un site pratique pour les clients et les vendeuses. Ayant travaillé là-bas durant mes années étudiantes, je connaissais les besoins concrets.</p>
+        <div class="exp-tags"><span class="exp-tag">Site internet</span><span class="exp-tag">UX</span><span class="exp-tag">Wix</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reverse reveal">
+      <div class="exp-text">
+        <div class="exp-company">Traiteur Célia</div>
+        <div class="exp-role">Site, menu &amp; réseaux sociaux</div>
+        <p class="exp-desc">Modification du site internet, création du menu lunch et de la carte du restaurant, publications pour l&apos;annonce de l&apos;ouverture.</p>
+        <div class="exp-tags"><span class="exp-tag">Site internet</span><span class="exp-tag">Menu</span><span class="exp-tag">Réseaux sociaux</span></div>
+      </div>
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3ETraiteur%20Célia%3C/text%3E%3C/svg%3E" alt="Traiteur Célia" class="exp-img"></div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3ETakotsubo%3C/text%3E%3C/svg%3E" alt="Takotsubo" class="exp-img"></div>
+      <div class="exp-text">
+        <div class="exp-company">La clinique de Takotsubo</div>
+        <div class="exp-role">Stickers &amp; compte Instagram</div>
+        <p class="exp-desc">Création de stickers pour la sortie du livre et gestion du compte Instagram de lancement.</p>
+        <div class="exp-tags"><span class="exp-tag">Création graphique</span><span class="exp-tag">Instagram</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reverse reveal">
+      <div class="exp-text">
+        <div class="exp-company">CEFER — Club d&apos;entreprises de Fernelmont</div>
+        <div class="exp-role">Site internet &amp; newsletter</div>
+        <p class="exp-desc">Création complète du site internet, newsletter Infoflash et publications digitales pour ce club d&apos;entreprises locales.</p>
+        <div class="exp-tags"><span class="exp-tag">Site internet</span><span class="exp-tag">Newsletter</span></div>
+      </div>
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3ECEFER%3C/text%3E%3C/svg%3E" alt="CEFER" class="exp-img"></div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EValerie%20Cleaning%3C/text%3E%3C/svg%3E" alt="Valerie Cleaning" class="exp-img"></div>
+      <div class="exp-text">
+        <div class="exp-company">Valerie Cleaning Services</div>
+        <div class="exp-role">Réseaux sociaux &amp; site internet</div>
+        <p class="exp-desc">Modification du site internet, gestion et création des réseaux sociaux Facebook, Instagram et LinkedIn.</p>
+        <div class="exp-tags"><span class="exp-tag">Réseaux sociaux</span><span class="exp-tag">Site internet</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reverse reveal">
+      <div class="exp-text">
+        <div class="exp-company">Mariage à l&apos;étranger</div>
+        <div class="exp-role">Site, cartes &amp; visuels</div>
+        <p class="exp-desc">Création d&apos;un site dédié avec toutes les informations et propositions de logement. Cartes d&apos;invitation et visuels personnalisés.</p>
+        <div class="exp-tags"><span class="exp-tag">Site internet</span><span class="exp-tag">Cartes</span><span class="exp-tag">Visuels</span></div>
+      </div>
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3EMariage%3C/text%3E%3C/svg%3E" alt="Mariage" class="exp-img"></div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-visual"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23EDE5D8'/%3E%3Ctext x='400' y='310' font-family='Georgia,serif' font-size='22' fill='%238A7060' text-anchor='middle'%3ELogos%3C/text%3E%3C/svg%3E" alt="Logos" class="exp-img"></div>
+      <div class="exp-text">
+        <div class="exp-company">Activité esthétique / bien-être</div>
+        <div class="exp-role">Propositions de logos</div>
+        <p class="exp-desc">Plusieurs déclinaisons pour une activité bien-être : versions typographique, illustrative et emblématique.</p>
+        <div class="exp-tags"><span class="exp-tag">Logo</span><span class="exp-tag">Identité visuelle</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- OUTILS -->
+<section id="outils">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Outils &amp; logiciels</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="outils-wrap reveal">
+      <span class="outil-pill">Suite Adobe</span><span class="outil-pill">Suite Office</span>
+      <span class="outil-pill">Canva</span><span class="outil-pill">Wix</span>
+      <span class="outil-pill">WordPress</span><span class="outil-pill">Combell</span>
+      <span class="outil-pill">Odoo</span><span class="outil-pill">Power BI</span>
+      <span class="outil-pill">Brevo</span><span class="outil-pill">CapCut</span>
+      <span class="outil-pill">DJI</span>
+      <span class="outil-pill">Permis B — véhicule disponible</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">04 — Contact</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-inner">
+      <div class="reveal">
+        <h2 class="contact-intro">Travaillons<br><em>ensemble</em></h2>
+        <p class="contact-sub">Un projet en tête ? Je m&apos;adapte à vos besoins et à votre vision pour créer quelque chose qui vous ressemble vraiment.</p>
+        <a href="#" class="cta-btn">Me contacter</a>
+      </div>
+      <div class="contact-details reveal">
+        <div class="contact-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <div><div class="ci-label">Localisation</div><div class="ci-value">Belgique</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+          <div><div class="ci-label">Statut</div><div class="ci-value">Indépendante complémentaire</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div><div class="ci-label">Formation</div><div class="ci-value">Bachelier Marketing — Hénallux</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div><div class="ci-label">Disponibilité</div><div class="ci-value">Ouverte aux nouvelles collaborations</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENTIONS LÉGALES -->
+<section id="legal">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Informations légales</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="legal-grid reveal">
+      <div class="legal-card">
+        <h3>Mentions légales</h3>
+        <p>Ce site est la propriété de Chiara Costa, indépendante complémentaire domiciliée en Belgique.<br><br>Toute reproduction, même partielle, du contenu de ce site est interdite sans autorisation préalable.</p>
+      </div>
+      <div class="legal-card">
+        <h3>Politique de cookies</h3>
+        <p>Ce site peut utiliser des cookies techniques nécessaires à son bon fonctionnement. Aucune donnée personnelle n&apos;est collectée sans votre consentement.</p>
+        <ul>
+          <li>Cookies de session (navigation)</li>
+          <li>Cookies analytiques (audience anonyme)</li>
+          <li>Aucune publicité ciblée</li>
+          <li>Aucune revente de données</li>
+        </ul>
+      </div>
+      <div class="legal-card">
+        <h3>Protection des données (RGPD)</h3>
+        <p>Conformément au RGPD, vous disposez des droits suivants :</p>
+        <ul>
+          <li>Droit d&apos;accès à vos données</li>
+          <li>Droit de rectification</li>
+          <li>Droit à l&apos;effacement</li>
+          <li>Droit à la portabilité</li>
+          <li>Droit d&apos;opposition</li>
+        </ul>
+        <p style="margin-top:.5rem">Pour exercer ces droits, contactez-moi via le formulaire de contact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Crect width='200' height='80' fill='%232C1810'/%3E%3Ctext x='100' y='30' font-family='Georgia,serif' font-size='18' fill='white' text-anchor='middle'%3EPURE Vision%3C/text%3E%3Ctext x='100' y='55' font-family='Georgia,serif' font-size='12' fill='%23C8A96E' text-anchor='middle'%3Eby Chiara Costa%3C/text%3E%3C/svg%3E" alt="Pure Vision by Chiara Costa"></div>
+  <div class="footer-copy">© 2026 Pure Vision by Chiara Costa</div>
+  <div class="footer-links">
+    <a href="#legal">Mentions légales</a>
+    <a href="#legal">Cookies</a>
+    <a href="#legal">RGPD</a>
+  </div>
+</footer>
+
+<script>
+/* Reveal au scroll — compatible iframe Wix */
+const reveals = document.querySelectorAll(".reveal");
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add("visible"), i * 70);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+reveals.forEach(el => io.observe(el));
+
+/* Resize automatique pour Wix iframe */
+function notifyWixHeight() {
+  const h = document.body.scrollHeight;
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: "wix-iframe-height", height: h }, "*");
+  }
+}
+window.addEventListener("load", notifyWixHeight);
+window.addEventListener("resize", notifyWixHeight);
+setTimeout(notifyWixHeight, 800);
+setTimeout(notifyWixHeight, 2000);
+</script>
+</body>
+</html>
